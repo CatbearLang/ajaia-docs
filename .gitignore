@@ -1,0 +1,12 @@
+# Root workspace ignores
+node_modules/
+frontend/dist/
+frontend/node_modules/
+backend/target/
+data/
+e2e/node_modules/
+e2e/test-results/
+e2e/playwright-report/
+.DS_Store
+*.log
+.env

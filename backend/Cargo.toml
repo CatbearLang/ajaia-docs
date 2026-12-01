@@ -1,0 +1,36 @@
+[package]
+name = "ajaia-docs-server"
+version = "0.1.0"
+edition = "2024"
+description = "High-performance Rust backend for Ajaia Docs collaborative document editor"
+
+[dependencies]
+ammonia = "4"
+axum = { version = "0.8", features = ["multipart", "ws"] }
+base64 = "0.23"
+futures-util = "0.3"
+jiff = { version = "1", default-features = false, features = ["std"] }
+pulldown-cmark = "0.13"
+quick-xml = "0.42"
+redb = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["cors", "fs", "limit", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+http-body-util = "0.1"
+tempfile = "3"
+tokio-tungstenite = "0.30"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

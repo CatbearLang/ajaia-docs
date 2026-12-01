@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ajaia-docs
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "3001"
+      - key: DATA_DIR
+        value: /tmp/ajaia-docs-data
+      - key: STATIC_DIR
+        value: /app/static
+      - key: RUST_LOG
+        value: ajaia_docs_server=info,tower_http=info
