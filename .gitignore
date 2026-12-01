@@ -10,3 +10,4 @@ e2e/playwright-report/
 .DS_Store
 *.log
 .env
+*.tsbuildinfo
